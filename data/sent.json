@@ -42,6 +42,7 @@
     "github:1475781981",
     "github:1478384274",
     "github:1481216440",
+    "github:1482848868",
     "https://hackaday.com/?p=1162590",
     "https://hackaday.com/?p=1163157",
     "https://hackaday.com/?p=1163268&preview=true&preview_id=1163268",
@@ -203,6 +204,7 @@
     "https://www.cnx-software.com/?p=181037",
     "https://www.cnx-software.com/?p=181089",
     "https://www.cnx-software.com/?p=181096",
+    "https://www.cnx-software.com/?p=181130",
     "oai:arXiv.org:2408.15578v4",
     "oai:arXiv.org:2501.18799v3",
     "oai:arXiv.org:2502.08236v4",
@@ -788,6 +790,7 @@
     "url:https://github.com/Axesand12310/ddr-resocket-multichannel-dma",
     "url:https://github.com/Dicklesworthstone/franken_firmware",
     "url:https://github.com/FaceitDMA/DMA-Faceit-CS2-Overlay",
+    "url:https://github.com/Jacksonilham/native-instruments-reaktor-7",
     "url:https://github.com/KatarzynaRamirez2678/neural-dsp-archetype-petrucci-x-desktop-suite",
     "url:https://github.com/Krawczyk0168/neural-dsp-fortin-nameless-suite-desktop-suite",
     "url:https://github.com/Lapin/awesome-music-gear-firmware",
@@ -985,6 +988,7 @@
     "url:https://www.cnx-software.com/2026/12/04/allwinner-v883-soc-features-five-risc-v-cores-and-a-4-tops-npu-for-industrial-4k-ai-vision-applications",
     "url:https://www.cnx-software.com/2026/12/04/betterspice-an-open-source-circuit-editor-and-simulator-with-mcu-code-support",
     "url:https://www.cnx-software.com/2026/12/04/cogless-an-open-source-hardware-brushless-esc-based-on-wch-ch32m007-risc-v-motor-control-mcu",
-    "url:https://www.cnx-software.com/2026/12/05/m5stack-corep4x-an-esp32-p4x-iot-controller-with-a-2-64-inch-touchscreen-ethernet-and-optional-wifi-6"
+    "url:https://www.cnx-software.com/2026/12/05/m5stack-corep4x-an-esp32-p4x-iot-controller-with-a-2-64-inch-touchscreen-ethernet-and-optional-wifi-6",
+    "url:https://www.cnx-software.com/2026/12/06/radxa-cm-a7-an-allwinner-a733-compute-module-compatible-with-raspberry-pi-cm5-carrier-boards"
   ]
 }
