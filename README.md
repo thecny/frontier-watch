@@ -1,6 +1,6 @@
 # 芯片前沿雷达
 
-每天从 arXiv、GitHub 和硬件新闻源搜集 DSP、FPGA、可重构计算及嵌入式信息，筛选近期条目并发送一条手机简报。默认送达**个人微信**：使用 Server酱 Turbo；也支持 Bark、Telegram 和企业微信群机器人。代码仅用 Python 标准库，不需要 AI API。
+从 arXiv、GitHub 和硬件新闻源搜集 DSP、FPGA、可重构计算及嵌入式信息，筛选近期条目并发送一条手机简报。GitHub Actions 仅在手动触发时运行。Windows 本地计划任务独立配置。默认送达**个人微信**：使用 Server酱 Turbo；也支持 Bark、Telegram 和企业微信群机器人。代码仅用 Python 标准库，不需要 AI API。
 
 ## 先看效果
 
@@ -18,7 +18,7 @@ python -m frontier_watch --dry-run
 
 简报列出标题、主题、来源、简介和原文链接。英文来源的标题与简介保留原文，避免自动翻译误读技术名词。
 
-## 不建 GitHub 仓库：在 Windows 每天发到个人微信
+## 可选的 Windows 本地每日推送
 
 1. 在 [Server酱 Turbo](https://sct.ftqq.com/docs/getting-started/sendkey/) 用微信扫码登录，获取以 `SCT` 开头的 SendKey，并按其页面完成微信接收渠道设置。**不要把 SendKey 发到聊天或写进仓库。**
 2. 在项目目录打开 PowerShell，运行下方安装命令。它会以隐藏输入方式询问 SendKey，用当前 Windows 账户的 DPAPI 加密后保存在 `%LOCALAPPDATA%\FrontierWatch\sendkey.dpapi`，再创建每天 **09:17** 的 `FrontierWatchDaily` 计划任务。
@@ -31,14 +31,14 @@ python -m frontier_watch --dry-run
 
 安装脚本只在本机存储加密凭据，不把 SendKey 放进任务命令行。想改时间，可重新运行安装脚本并加 `-At '08:30'`。要停用，打开任务计划程序禁用 `FrontierWatchDaily` 即可。
 
-## GitHub 云端部署（可选）
+## GitHub 云端手动推送（可选）
 
 1. 在 [Server酱 Turbo](https://sct.ftqq.com/docs/getting-started/sendkey/) 用微信扫码登录，按官方指引获取 `SendKey`，并在手机微信内完成接收渠道设置。免费额度目前为每天 5 条，足够每日简报。**不要把 SendKey 写进仓库或聊天。**
 2. 在 GitHub 建立一个空仓库，将这个项目上传到仓库默认分支；打开 **Settings → Secrets and variables → Actions → New repository secret**，名称填 `SERVERCHAN_SENDKEY`，值填刚取得的 SendKey。
-3. 在 **Settings → Actions → General → Workflow permissions** 确认工作流可写仓库内容；工作流需要提交 `data/sent.json`，以便第二天避开发过的条目。如果仓库有分支保护，请允许 GitHub Actions 更新默认分支。
-4. 打开 **Actions → DSP FPGA 前沿简报 → Run workflow** 手动运行一次，检查微信消息与运行日志。之后会在北京时间**每天约 09:17** 自动运行；GitHub 定时任务可能延迟。没有符合条件的新信息时，本次安静结束。
+3. 在 **Settings → Actions → General → Workflow permissions** 确认工作流可写仓库内容；工作流需要提交 `data/sent.json`，以便下次运行时避开发过的条目。如果仓库有分支保护，请允许 GitHub Actions 更新默认分支。
+4. 需要简报时，打开 **Actions → DSP FPGA 前沿简报 → Run workflow**。每次手动触发只运行一次。有符合条件的新信息时会实际推送。只想预览可在本机运行 `python -m frontier_watch --dry-run`。
 
-定时配置在 [digest.yml](.github/workflows/digest.yml)。默认不需要设置 `PUSH_CHANNEL`；它的默认值为 `serverchan`。一次发送成功后，程序才把条目 ID 与规范化链接写入 `data/sent.json`。发送失败或预览时不会写状态。若各来源全部失败，程序报错且不会发送空简报。
+手动触发配置在 [digest.yml](.github/workflows/digest.yml)。默认不需要设置 `PUSH_CHANNEL`；它的默认值为 `serverchan`。一次发送成功后，程序才把条目 ID 与规范化链接写入 `data/sent.json`。发送失败或预览时不会写状态。若各来源全部失败，程序报错且不会发送空简报。
 
 ## 其他手机渠道
 
@@ -74,7 +74,7 @@ python -m unittest discover -s tests -v
 
 - 默认时间窗口是最近 72 小时，最多 8 条；可用 `--lookback-hours 48 --limit 5` 修改。
 - 按 DSP、FPGA、RTL/HLS、RISC-V、MCU/SoC、嵌入式等主题关键词评估相关性。已推送的 ID 和规范化 URL 都会过滤。
-- 想替换默认主题词，复制 [topics.json](examples/topics.json) 修改后运行 `python -m frontier_watch --dry-run --topics examples/topics.json`；定时工作流也可将 `--topics examples/topics.json` 加到运行命令中。
+- 想替换默认主题词，复制 [topics.json](examples/topics.json) 修改后运行 `python -m frontier_watch --dry-run --topics examples/topics.json`；手动工作流也可将 `--topics examples/topics.json` 加到运行命令中。
 - 论文使用 [arXiv 官方 RSS](https://info.arxiv.org/help/rss.html)；项目使用 [GitHub Search API](https://docs.github.com/en/rest/search/search)，查找最近 14 天创建的相关仓库；新闻使用 [CNX Software](https://www.cnx-software.com/feed/) 和 [Hackaday](https://hackaday.com/blog/feed/) 的 RSS。来源错误会在日志中列出，不影响其他来源。
 - 仅抓取公开摘要与链接，不抓取或转载全文。排序依据为关键词与发布时间，属于启发式筛选，不代表论文或项目质量评审。
 
