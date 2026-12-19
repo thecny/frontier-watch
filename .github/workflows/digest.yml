@@ -1,9 +1,6 @@
 name: DSP FPGA 前沿简报
 
 on:
-  schedule:
-    # 北京时间每天 09:17；避开整点高峰，GitHub 定时任务仍可能延迟。
-    - cron: "17 1 * * *"
   workflow_dispatch:
 
 permissions:
